@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "prism-garden",
+    "title": "Prism Garden",
+    "description": "A calm little place to explore color, light, and space.",
+    "tag": "Station demo",
+    "players": "Explore",
+    "url": "/games/prism-garden/index.html"
+  },
+  {
+    "slug": "orbit-drift",
+    "title": "Orbit Drift",
+    "description": "Drift through a quiet field of stars and find your own path.",
+    "tag": "Station demo",
+    "players": "Explore",
+    "url": "/games/orbit-drift/index.html"
+  },
+  {
+    "slug": "boling",
+    "title": "Boling",
+    "description": "idk",
+    "tag": "Community",
+    "players": "Web",
+    "url": "/games/boling/index.html"
+  }
+]

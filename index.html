@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d18">
+    <title>Crystal VR Station</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Crystal VR Station home">
+          <span class="brand-mark">C</span>
+          <span>CRYSTAL<span class="brand-light"> / VR</span></span>
+        </a>
+        <div class="status"><span class="status-dot"></span><span id="connection-status">Connecting to station...</span></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR NEXT DIMENSION</p>
+          <h1>Step into<br><span>something new.</span></h1>
+          <p class="intro">A home for your VR games. Browse the station, pick a world, and jump in.</p>
+          <button class="primary-button" id="enter-vr" type="button">Enter VR <span aria-hidden="true">↗</span></button>
+          <p class="vr-hint" id="vr-hint">Connect a WebXR-compatible headset to enter immersive mode.</p>
+        </div>
+        <div class="scene-wrap">
+          <div id="scene" aria-label="Interactive 3D VR station preview"></div>
+          <div class="scene-caption"><span class="live-pulse"></span> STATION 01 <span class="caption-divider">/</span> LOBBY</div>
+        </div>
+      </section>
+
+      <section class="games-section" aria-labelledby="games-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE ARCADE</p>
+            <h2 id="games-heading">Explore worlds</h2>
+          </div>
+          <button class="text-button" id="refresh-games" type="button">Refresh library <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="game-grid" id="game-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="publish-section" aria-labelledby="publish-heading">
+        <div class="publish-copy">
+          <p class="eyebrow">BUILT BY YOU</p>
+          <h2 id="publish-heading">Bring a world<br>to the station.</h2>
+          <p>Publish a standalone HTML game. It will show up in the library for this station as soon as it is saved.</p>
+        </div>
+        <form class="publish-form" id="publish-form">
+          <label for="game-title">Game name</label>
+          <input id="game-title" name="title" maxlength="60" placeholder="My VR adventure" required>
+          <label for="game-description">Short description</label>
+          <input id="game-description" name="description" maxlength="180" placeholder="What will players discover?" required>
+          <label for="game-html">Game HTML</label>
+          <textarea id="game-html" name="html" spellcheck="false" placeholder="Paste a complete HTML game page here..." required></textarea>
+          <div class="form-footer">
+            <span id="publish-message" role="status">HTML games only · up to 1 MB</span>
+            <button class="primary-button" type="submit">Publish game <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        <span>CRYSTAL VR STATION</span>
+        <span>Made for curious minds.</span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
